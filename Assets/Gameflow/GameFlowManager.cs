@@ -12,6 +12,8 @@ public class GameFlowManager : MonoBehaviour
     public float transitionDuration = 3f;
     public float gameOverDuration = 5f;
 
+    public float playerLives;
+
     public string[] introPhrases =
     {
         "TAKE YOUR SHOT!",

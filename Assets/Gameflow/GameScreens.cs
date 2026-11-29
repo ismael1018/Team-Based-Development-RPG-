@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using System.Collections.Generic;
 
 public class GameScreens : MonoBehaviour
 {
@@ -9,6 +10,10 @@ public class GameScreens : MonoBehaviour
 
     [SerializeField] private TMP_Text gameTimer;
     [SerializeField] private TMP_Text gameIntroText;
+    [SerializeField] private List<GameObject> playerLives;
+    [SerializeField] private GameObject playerLivesHolder;
+    [SerializeField] private GameObject heart;
+
 
     void Awake()
     {
@@ -20,7 +25,6 @@ public class GameScreens : MonoBehaviour
         canvasObject.AddComponent<UnityEngine.UI.CanvasScaler>();
         canvasObject.AddComponent<UnityEngine.UI.GraphicRaycaster>();
         screenRoot = canvasObject;
-        DontDestroyOnLoad(canvasObject);
         GameObject textObject = new GameObject("GameFlowText");
         textObject.transform.SetParent(canvasObject.transform, false);
         messageText = textObject.AddComponent<TextMeshProUGUI>();
@@ -35,10 +39,11 @@ public class GameScreens : MonoBehaviour
         */
         GameScreens.Instance = this;
 
+
         DontDestroyOnLoad(this);
         HideAll();
     }
-
+        
     public void ShowText(string message)
     {
         gameTimer.gameObject.SetActive(true);
@@ -61,7 +66,39 @@ public class GameScreens : MonoBehaviour
         gameIntroText.text = " ";
     }
 
+    public void ChangePlayerLife(int playerHealth)
+    {
 
+        if (playerHealth == 0)
+        {
+            return;
+        }
+
+        for(int i = 0; i < playerHealth; i++)
+        {
+            playerLives[i].SetActive(true);
+        }
+
+    }
+
+    public void ResetPlayerLife(int startingLives)
+    {
+        float factor = -180f;
+
+        for(int i = 0; i < startingLives;i++)
+        {
+            GameObject newHeart = Instantiate(heart);
+            newHeart.transform.SetParent(playerLivesHolder.transform);
+            playerLives.Add(newHeart);
+            Transform lifePos = playerLivesHolder.transform;
+            newHeart.GetComponent<RectTransform>().position = lifePos.position;
+
+            Vector3 newPos = new Vector3(factor, 0, 0);
+            newHeart.GetComponent<RectTransform>().localPosition = newPos;
+
+            factor += 75;
+        }
+    }
 
 
     public void HideAll()
@@ -70,6 +107,7 @@ public class GameScreens : MonoBehaviour
         {
             gameTimer.gameObject.SetActive(false);
             gameIntroText.gameObject.SetActive(false);
+            playerLivesHolder.gameObject.SetActive(false);
             
         }
     }

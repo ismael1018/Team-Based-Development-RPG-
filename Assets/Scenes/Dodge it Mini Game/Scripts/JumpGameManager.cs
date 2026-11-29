@@ -10,10 +10,16 @@ public class JumpGameManager : MonoBehaviour
     private int hits = 0;
     private bool gameEnded = false;
 
+    GameScreens gameScreen;
+
+
+
     void Start()
     {
         if (hitsText != null)
         hitsText.text = "Hits: 0/" + hitsAllowed;
+
+        gameScreen = GameScreens.Instance;
     }
 
     void Update()
@@ -24,7 +30,7 @@ public class JumpGameManager : MonoBehaviour
         timeLeft = Mathf.Max(0f, timeLeft);
 
         if (timerText != null)
-        timerText.text = Mathf.Ceil(timeLeft).ToString();
+            gameScreen.SetTimerNum(Mathf.Ceil(timeLeft).ToString());
 
         if (timeLeft <= 0f)
         WinGame();
