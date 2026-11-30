@@ -13,10 +13,17 @@ public class TargetGameManager : MonoBehaviour
     private int dangerousHits = 0;
     private bool gameEnded = false;
 
+    GameScreens gameScreen;
+
     void Start()
     {
         UpdateTargetsText();
         UpdateHealthText();
+
+        if(gameScreen == null)
+        {
+            gameScreen = GameScreens.Instance;
+        }
     }
 
     void Update()
@@ -26,8 +33,7 @@ public class TargetGameManager : MonoBehaviour
         timeLeft -= Time.deltaTime;
         timeLeft = Mathf.Max(0f, timeLeft);
 
-        if (timerText != null)
-        timerText.text = Mathf.Ceil(timeLeft).ToString();
+        gameScreen.SetTimerNum(Mathf.Ceil(timeLeft).ToString());
 
         if (timeLeft <= 0f)
         LoseGame();

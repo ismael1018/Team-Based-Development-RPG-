@@ -11,6 +11,9 @@ public class GameManager : MonoBehaviour
     private float timeLeft;
     private bool gameEnded = false;
 
+    GameScreens gameScreen;
+
+
     void Start()
     {
         timeLeft = timeLimit;
@@ -18,8 +21,10 @@ public class GameManager : MonoBehaviour
         if (resultText != null)
         resultText.text = "";
 
-        if (timerText != null)
-        timerText.text = "Time: " + Mathf.Ceil(timeLeft).ToString();
+        if (gameScreen == null)
+        {
+            gameScreen = GameScreens.Instance;
+        }
     }
 
     void Update()
@@ -29,8 +34,7 @@ public class GameManager : MonoBehaviour
         timeLeft -= Time.deltaTime;
         timeLeft = Mathf.Max(0f, timeLeft);
 
-        if (timerText != null)
-        timerText.text = "Time: " + Mathf.Ceil(timeLeft).ToString();
+        gameScreen.SetTimerNum(Mathf.Ceil(timeLeft).ToString());
 
         if (platformBody != null)
         {

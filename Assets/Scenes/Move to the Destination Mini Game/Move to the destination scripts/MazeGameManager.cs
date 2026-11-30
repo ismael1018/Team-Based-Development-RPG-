@@ -8,12 +8,18 @@ public class MazeGameManager : MonoBehaviour
     private bool gameEnded = false;
     LevelLoader lvlLoader;
 
+    GameScreens gameScreen;
 
     private void Start()
     {
         lvlLoader = LevelLoader.Instance;
 
         lvlLoader.LoadRandomLevel();
+
+        if (gameScreen == null)
+        {
+            gameScreen = GameScreens.Instance;
+        }
     }
 
     void Update()
@@ -23,8 +29,8 @@ public class MazeGameManager : MonoBehaviour
         timeLeft -= Time.deltaTime;
         timeLeft = Mathf.Max(0f, timeLeft);
 
-        if (timerText != null)
-        timerText.text = Mathf.Ceil(timeLeft).ToString();
+
+        gameScreen.SetTimerNum(Mathf.Ceil(timeLeft).ToString());
 
         if (timeLeft <= 0f)
         LoseGame();

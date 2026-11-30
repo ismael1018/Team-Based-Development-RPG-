@@ -240,7 +240,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameFlowManager
   progress: {fileID: 0}
   selector: {fileID: 0}
-  screens: {fileID: 0}
+  screens: {fileID: 265384924}
   introDuration: 3
   transitionDuration: 3
   gameOverDuration: 5
@@ -348,7 +348,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!224 &265384923
 RectTransform:
@@ -384,14 +384,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54ca4e380b9248f40b61617f5843288a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameScreens
-  gameTimer: {fileID: 484201842}
-  gameIntroText: {fileID: 1849747979}
-  playerLives:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  gameTimer: {fileID: 1849747979}
+  gameIntroText: {fileID: 484201842}
+  playerLives: []
   playerLivesHolder: {fileID: 1782869156}
-  heart: {fileID: 0}
+  heart: {fileID: 8811793236989469639, guid: 177d355fe33887b48b2aae7a54251d7d, type: 3}
 --- !u!1 &279760663
 GameObject:
   m_ObjectHideFlags: 0
@@ -1081,10 +1078,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 265384923}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 298, y: 198.5}
-  m_SizeDelta: {x: -728.4956, y: -473.925}
+  m_AnchoredPosition: {x: -253.5, y: -70}
+  m_SizeDelta: {x: 374.5044, y: 63.075012}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1849747977
 GameObject:

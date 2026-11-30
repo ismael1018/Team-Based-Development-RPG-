@@ -14,18 +14,26 @@ public class Gamemanager : MonoBehaviour
     private int pressCount = 0;
     private KeyCode nextKey = KeyCode.W;
     private bool gameEnded = false;
+    
+    GameScreens gameScreen;
+
 
     void Start()
     {
         timeLeft = timeLimit;
 
         if (resultText != null)
-        resultText.text = "";
+            resultText.text = "";
 
         if (instructionsText != null)
-        instructionsText.text = "Alternate W and S to pop the cork!";
+            instructionsText.text = "Alternate W and S to pop the cork!";
 
         UpdateProgress();
+
+        if (gameScreen == null)
+        {
+            gameScreen = GameScreens.Instance;
+        }
     }
 
     void Update()
@@ -34,10 +42,7 @@ public class Gamemanager : MonoBehaviour
 
         timeLeft -= Time.deltaTime;
 
-        if (timerText != null)
-        {
-            timerText.text = "Time: " + Mathf.Ceil(Mathf.Max(0f, timeLeft)).ToString();
-        }
+        gameScreen.SetTimerNum(Mathf.Ceil(timeLeft).ToString());
 
         if (Input.GetKeyDown(nextKey))
         {

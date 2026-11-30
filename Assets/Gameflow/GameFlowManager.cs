@@ -129,6 +129,7 @@ public class GameFlowManager : MonoBehaviour
 
         yield return new WaitForSecondsRealtime(introDuration);
 
+        screens.ShowTimer();
         screens.HideText();
         Time.timeScale = 1f;
         GameplayActive = true;
@@ -158,6 +159,7 @@ public class GameFlowManager : MonoBehaviour
 
         changingScene = true;
         GameplayActive = false;
+        screens.HideTimer();
 
         if (routine != null)
         StopCoroutine(routine);

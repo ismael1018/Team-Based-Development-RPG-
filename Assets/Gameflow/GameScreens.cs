@@ -46,11 +46,16 @@ public class GameScreens : MonoBehaviour
         
     public void ShowText(string message)
     {
-        gameTimer.gameObject.SetActive(true);
+        gameIntroText.gameObject.SetActive(true);
         gameIntroText.text = message;
     }
 
     public void ShowTimer()
+    {
+        gameTimer.gameObject.SetActive(true);
+    }
+
+    public void HideTimer()
     {
         gameTimer.gameObject.SetActive(false);
     }
