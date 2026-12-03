@@ -34,8 +34,11 @@ public class GameManager : MonoBehaviour
         timeLeft -= Time.deltaTime;
         timeLeft = Mathf.Max(0f, timeLeft);
 
-        gameScreen.SetTimerNum(Mathf.Ceil(timeLeft).ToString());
-
+        if(gameScreen != null)
+        {
+            gameScreen.SetTimerNum(Mathf.Ceil(timeLeft).ToString());
+        }
+        
         if (platformBody != null)
         {
             float angle = Mathf.DeltaAngle(0f, platformBody.rotation);
