@@ -6,7 +6,7 @@ public class MazeGameManager : MonoBehaviour
     public float timeLeft = 10f;
     public TMP_Text timerText;
     private bool gameEnded = false;
-    LevelLoader lvlLoader;
+    [SerializeField] private LevelLoader lvlLoader;
 
     GameScreens gameScreen;
 
@@ -30,8 +30,10 @@ public class MazeGameManager : MonoBehaviour
         timeLeft = Mathf.Max(0f, timeLeft);
 
 
-        gameScreen.SetTimerNum(Mathf.Ceil(timeLeft).ToString());
-
+        if(gameScreen != null)
+        {
+            gameScreen.SetTimerNum(Mathf.Ceil(timeLeft).ToString());
+        }
         if (timeLeft <= 0f)
         LoseGame();
     }

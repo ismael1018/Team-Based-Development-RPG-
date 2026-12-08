@@ -11,7 +11,10 @@ public class LevelLoader : MonoBehaviour
     public List<GameObject> MazeList = new List<GameObject>();
 
     [SerializeField] GameObject currentMaze;
-    Vector3 mazeGameTransform = new Vector3(15f,30f,0);
+    [SerializeField] GameObject player;
+    Transform mazeSpawnPoint;
+
+
 
     private void Awake()
     {
@@ -27,7 +30,11 @@ public class LevelLoader : MonoBehaviour
 
 
         currentMaze = MazeList[MazeSelection];
-        MazeList[MazeSelection].transform.position = mazeGameTransform;
+
+
+        mazeSpawnPoint = currentMaze.transform.Find("SpawnPoint_Maze");
+        player.transform.position = mazeSpawnPoint.transform.position;
+
         currentMaze.SetActive(true);
     }
 

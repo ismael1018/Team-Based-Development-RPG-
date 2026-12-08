@@ -12,6 +12,7 @@ TagManager:
   - BalancePlatform
   - Hitbox
   - GameManager
+  - Maze Spawn
   layers:
   - Default
   - TransparentFX
