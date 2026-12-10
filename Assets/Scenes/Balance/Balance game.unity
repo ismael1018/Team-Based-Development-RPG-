@@ -941,7 +941,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1264567641}
   - component: {fileID: 1264567640}
-  - component: {fileID: 1264567639}
   m_Layer: 0
   m_Name: 'Floor '
   m_TagString: BalancePlatform
@@ -949,20 +948,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1264567639
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1264567638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b4960bdb940f6d4e9c636a34adccf3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlatformMovement
-  rotateSpeed: 60
-  maxTilt: 30
 --- !u!61 &1264567640
 BoxCollider2D:
   m_ObjectHideFlags: 0

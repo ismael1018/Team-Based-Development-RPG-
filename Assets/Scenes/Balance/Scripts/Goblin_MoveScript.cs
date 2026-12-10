@@ -5,7 +5,6 @@ public class Goblin_MoveScript : MonoBehaviour
 
     KeyCode leftKey = KeyCode.A;
     KeyCode rightKey = KeyCode.D;
-    Vector2 direction;
     float speed = 10f;
 
     Rigidbody2D myRB;
@@ -24,23 +23,7 @@ public class Goblin_MoveScript : MonoBehaviour
 
     void Update()
     {
-        if(Input.GetKey(leftKey))
-        {
-            direction = new Vector2 (-1,0);
-        }
 
-        if(Input.GetKey(rightKey))
-        {
-            direction = new Vector2 (1,0);
-
-        }
-
-        if(Input.GetKeyUp(""))
-        {
-
-        }
-
-        //hold left or right -> move there, let go -> go back to middle position
 
     }
 
@@ -52,6 +35,9 @@ public class Goblin_MoveScript : MonoBehaviour
 
     void Move()
     {
-        myRB.linearVelocity = direction * speed;
+       float horizontal = Input.GetAxis("Horizontal");
+
+        Vector2 direction = new Vector2(horizontal, 0f);
+        transform.Translate(direction * speed * Time.deltaTime);
     }
 }
