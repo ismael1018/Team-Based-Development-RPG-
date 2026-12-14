@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using System.Collections.Generic;
 
 public class Weightspawner : MonoBehaviour
 {
@@ -13,6 +14,9 @@ public class Weightspawner : MonoBehaviour
     private float spawnTimer;
     private bool choosingSide = false;
     private bool spawning = true;
+    [SerializeField] private GameObject gm;
+    public List<Transform> SpawnLocations;
+
 
     void Start()
     {
@@ -51,25 +55,19 @@ public class Weightspawner : MonoBehaviour
 
         choiceTimer -= Time.deltaTime;
 
-        if (Input.GetKeyDown(KeyCode.Q))
-        {
-            SpawnWeight(leftSpawnPoint);
-        }
-        else if (Input.GetKeyDown(KeyCode.E))
-        {
-            SpawnWeight(rightSpawnPoint);
-        }
-        else if (choiceTimer <= 0f)
-        {
-            Transform randomPoint = Random.value < 0.5f? leftSpawnPoint: rightSpawnPoint;
 
-            SpawnWeight(randomPoint);
+        if (choiceTimer <= 0f)
+        {
+            int randomPoint = Random.Range(0, SpawnLocations.Count);
+
+            SpawnWeight(SpawnLocations[randomPoint]);
         }
     }
 
     void SpawnWeight(Transform spawnPoint)
     {
-        Instantiate(weightPrefab, spawnPoint.position, Quaternion.identity);
+        GameObject newobject = Instantiate(weightPrefab, spawnPoint.position, Quaternion.identity);
+        newobject.GetComponent<Weights>().SetGM(gm);
 
         choosingSide = false;
         spawnTimer = spawnInterval;

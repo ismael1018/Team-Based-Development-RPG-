@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 8625813457454406923}
   - component: {fileID: 1798352090829777885}
   - component: {fileID: 993758617557204037}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Weight
-  m_TagString: Untagged
+  m_TagString: Weight
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -107,7 +107,7 @@ BoxCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -128,7 +128,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.011142731, y: 0.034907103}
+  m_Offset: {x: 0.0035809278, y: 0.012422085}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -138,7 +138,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 5.6574965, y: 5.025986}
+  m_Size: {x: 5.7935925, y: 5.2208548}
   m_EdgeRadius: 0
 --- !u!50 &1798352090829777885
 Rigidbody2D:
@@ -180,3 +180,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weights
   weightAmount: 1.5
+  gm: {fileID: 0}

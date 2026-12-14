@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -20,7 +21,7 @@ public class GameFlowManager : MonoBehaviour
         "FIND THE EXIT!",
         "DODGE!",
         "POP THAT CORK!",
-        "KEEP YOUR BALANCE!"
+        "DODGE THE FALLING OBJECTS!"
     };
 
     private bool runStarted;
@@ -30,7 +31,6 @@ public class GameFlowManager : MonoBehaviour
     public bool GameplayActive { get; private set; }
 
     public GameObject currentManager;
-
 
 
     void Awake()
@@ -131,7 +131,7 @@ public class GameFlowManager : MonoBehaviour
 
         screens.ShowTimer();
         screens.HideText();
-        Time.timeScale = 1f;
+        Time.timeScale = 1f + progress.CurrentSpeed;
         GameplayActive = true;
         changingScene = false;
     }

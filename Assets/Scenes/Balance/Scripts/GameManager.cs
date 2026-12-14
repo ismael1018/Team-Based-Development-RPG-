@@ -38,17 +38,7 @@ public class GameManager : MonoBehaviour
         {
             gameScreen.SetTimerNum(Mathf.Ceil(timeLeft).ToString());
         }
-        
-        if (platformBody != null)
-        {
-            float angle = Mathf.DeltaAngle(0f, platformBody.rotation);
-
-            if (Mathf.Abs(angle) >= maxTilt)
-            {
-                EndGame(false);
-                return;
-            }
-        }
+       
 
         if (timeLeft <= 0f)
         EndGame(true);

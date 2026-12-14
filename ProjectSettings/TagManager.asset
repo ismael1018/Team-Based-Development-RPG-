@@ -13,16 +13,17 @@ TagManager:
   - Hitbox
   - GameManager
   - Maze Spawn
+  - Weight
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Player
   - Water
   - UI
   - Wall
-  - 
-  - 
+  - Box
+  - Floor
   - 
   - 
   - 

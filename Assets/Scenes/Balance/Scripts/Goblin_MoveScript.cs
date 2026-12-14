@@ -7,6 +7,7 @@ public class Goblin_MoveScript : MonoBehaviour
     KeyCode rightKey = KeyCode.D;
     float speed = 10f;
 
+    [SerializeField] private GameObject gm;
     Rigidbody2D myRB;
 
     void Awake()
@@ -40,4 +41,7 @@ public class Goblin_MoveScript : MonoBehaviour
         Vector2 direction = new Vector2(horizontal, 0f);
         transform.Translate(direction * speed * Time.deltaTime);
     }
+
+
+
 }
