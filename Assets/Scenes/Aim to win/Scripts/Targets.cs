@@ -7,6 +7,10 @@ public class Targets : MonoBehaviour
     private Rigidbody2D rb;
     private bool alreadyHit = false;
 
+    [Header("Sound Effects")]
+    [SerializeField] private AudioClip hitSound;
+    [SerializeField, Range(0f, 1f)] private float volume = 1f;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -49,6 +53,11 @@ public class Targets : MonoBehaviour
         if (alreadyHit) return;
 
         alreadyHit = true;
+
+        if (hitSound != null)
+        {
+            AudioSource.PlayClipAtPoint(hitSound, transform.position, volume);
+        }
 
         TargetGameManager manager = FindFirstObjectByType<TargetGameManager>();
 

@@ -7,6 +7,9 @@ public class Shooting : MonoBehaviour
     public float hitboxLifetime = 1f;
     [SerializeField] private SideView_AimToWin_Script sideView;
 
+    [Header("Sound Effects")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip shootSound;
 
     private void Start()
     {
@@ -20,12 +23,20 @@ public class Shooting : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            sideView.ShotPressed();
+            if (sideView != null)
+            {
+                sideView.ShotPressed();
+            }
 
             if (hitboxPrefab == null || center == null)
             {
                 Debug.LogWarning("Hitbox reminder");
                 return;
+            }
+
+            if (audioSource != null && shootSound != null) 
+            {
+                audioSource.PlayOneShot(shootSound);
             }
 
             GameObject hitbox = Instantiate(hitboxPrefab, center.position, Quaternion.identity);
