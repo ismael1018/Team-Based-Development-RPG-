@@ -109,7 +109,7 @@ MonoBehaviour:
   launchForce: 13
   isDangerous: 0
   hitSound: {fileID: 8300000, guid: 0d6fa3a29931e3148ae899c190c3272a, type: 3}
-  volume: 0.222
+  volume: 1
 --- !u!58 &373658408182413659
 CircleCollider2D:
   m_ObjectHideFlags: 0

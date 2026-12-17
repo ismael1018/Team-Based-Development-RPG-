@@ -180,6 +180,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7364690888730630980, guid: a0825404c49db3949a60b4f78c24e1a5, type: 3}
+      propertyPath: volume
+      value: 0.838
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364690888730630980, guid: a0825404c49db3949a60b4f78c24e1a5, type: 3}
+      propertyPath: hitSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 54f78e623e2c53645aa6b081c01d4dc3, type: 3}
+    - target: {fileID: 7364690888730630980, guid: a0825404c49db3949a60b4f78c24e1a5, type: 3}
       propertyPath: isDangerous
       value: 1
       objectReference: {fileID: 0}
